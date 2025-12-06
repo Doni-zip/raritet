@@ -1,0 +1,6 @@
+{% for b in books %}
+<h1> Назыание: {{b.title}}. Рейтинг:({{b.rating}})</h1>
+<img src="{{b.cover_url}}" width="100">
+<h2><a href="{{b.wiki.url}}">ссылка на книгу</a></h2>
+<hr>
+{% endfor %}

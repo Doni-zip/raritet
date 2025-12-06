@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- Document Type (xml, xhtml, htm, html) -->
+<html lang="en">
+<!-- Тег html это обертка для тегов body и head -->
+<head>
+    <!-- Тег head это тег в котором указывается мета-информация о сайте -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raritet - Магазин одежды</title>
+</head>
+<body>
+    <!-- Тег body это тег в котором пишется разметка сайта -->
+    
+    <h1><b>Категории:</b></h1>
+    <ul>
+        {% for ca in categorys %}
+        <li><img src="{{ca.image_url}}" alt="" width="100">
+        <h3>{{ca.name}}</h3></li>
+        {% endfor %}
+    </ul>
+
+    <h1>Добро пожаловать на сайт</h1>
+    <hr>
+
+    <h2>Бренды</h2>
+    <ul>
+    {% for b in brands %}
+        <li> {{b.name}} </li>
+    {% endfor %}
+    </ul>
+    <hr>
+
+    <h2>Товары:</h2>
+    <ul>
+    {% for pr in products %}
+        <li>
+            <img src="{{pr.image_url}}" alt="" width="64">
+            <h3>{{ pr.name }}</h3>
+            <p>Цена: {{pr.price}}$</p>
+            {% if pr.discount > 0 %}
+                <p>Скидка: {{pr.discount}}%</p>
+                <p>Цена со скидкой:
+                    {{pr.discount_price}}
+                </p>
+                {% endif %}
+            <p>
+                Цвета:
+                {% for c in pr.color.all %}
+                    <div style="width: 16px; height: 16px; background: {{c}}"></div>
+                {% endfor %}
+            </p>
+            <p>
+                Размеры:
+                {% for s in pr.size.all %}
+                    {{s}}
+                {% endfor %}
+            </p>
+            <hr>
+            {{pr.description}}
+        </li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
